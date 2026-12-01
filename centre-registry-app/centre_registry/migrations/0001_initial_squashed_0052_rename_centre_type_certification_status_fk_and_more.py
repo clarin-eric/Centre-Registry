@@ -9,15 +9,6 @@ from django.conf import settings
 from django.db import migrations, models
 
 
-# Functions from the following migrations need manual copying.
-# Move them and any dependencies into this file, then update the
-# RunPython operations to refer to the local versions:
-# centre_registry.migrations.0029_create_oaipmh_sets
-# centre_registry.migrations.0030_oaipmh_endpoint_manytomany_oaipmh_set
-# centre_registry.migrations.0034_populate_organisations
-# centre_registry.migrations.0046_populate_certification_status
-# centre_registry.migrations.0050_populate_country
-
 class Migration(migrations.Migration):
 
     replaces = [('centre_registry', '0001_initial'), ('centre_registry', '0002_auto_20141128_1731'), ('centre_registry', '0003_auto_20150223_1840'), ('centre_registry', '0004_auto_20150422_1906'), ('centre_registry', '0005_auto_20150422_1913'), ('centre_registry', '0006_auto_20150422_1920'), ('centre_registry', '0007_auto_20150422_1925'), ('centre_registry', '0008_auto_20150423_1520'), ('centre_registry', '0009_auto_20150423_1526'), ('centre_registry', '0010_auto_20150424_1324'), ('centre_registry', '0011_auto_20150424_1336'), ('centre_registry', '0012_auto_20150424_1546'), ('centre_registry', '0013_auto_20150424_1553'), ('centre_registry', '0014_remove_contact_edupersonprincipalname'), ('centre_registry', '0015_contact_edupersonprincipalname'), ('centre_registry', '0016_auto_20150428_1914'), ('centre_registry', '0017_auto_20150429_1156'), ('centre_registry', '0018_auto_20150429_1632'), ('centre_registry', '0019_remove_samlserviceprovider_information_url'), ('centre_registry', '0020_auto_20170118_1304'), ('centre_registry', '0021_auto_20191202_1403'), ('centre_registry', '0022_auto_20191202_1503'), ('centre_registry', '0023_auto_20191216_1202'), ('centre_registry', '0024_auto_20200122_1844'), ('centre_registry', '0025_auto_20200122_1858'), ('centre_registry', '0026_auto_20200306_1701'), ('centre_registry', '0027_auto_20200309_1842'), ('centre_registry', '0028_auto_20200316_2108'), ('centre_registry', '0029_create_oaipmh_sets'), ('centre_registry', '0030_oaipmh_endpoint_manytomany_oaipmh_set'), ('centre_registry', '0031_auto_20200409_1616'), ('centre_registry', '0032_auto_20200409_1923'), ('centre_registry', '0033_organisation_model'), ('centre_registry', '0034_populate_organisations'), ('centre_registry', '0035_alter_centre_organisation_name_alter_centre_type'), ('centre_registry', '0036_remove_centre_institution_and_more_squashed_0042_populate_certification_status'), ('centre_registry', '0043_remove_centre_type_certification_status_and_more'), ('centre_registry', '0044_remove_historicaltypecertificationstatus_type_and_more'), ('centre_registry', '0045_historicaltypecertificationstatus_type_certificate_url_and_more'), ('centre_registry', '0046_populate_certification_status'), ('centre_registry', '0047_alter_assessmentdates_options_and_more'), ('centre_registry', '0048_alter_centre_type_certification_status_fk'), ('centre_registry', '0049_alter_centre_consortium'), ('centre_registry', '0050_populate_country'), ('centre_registry', '0051_rename_type_status_comment_centre_type_status_and_more'), ('centre_registry', '0052_rename_centre_type_certification_status_fk_and_more')]
@@ -240,12 +231,12 @@ class Migration(migrations.Migration):
             },
         ),
         migrations.RunPython(
-            code=centre_registry.migrations.0029_create_oaipmh_sets.create_oaipmh_sets,
-            reverse_code=centre_registry.migrations.0029_create_oaipmh_sets.revert_create_oaipmh_sets,
+            code=migrations.RunPython.noop,
+            reverse_code=migrations.RunPython.noop,
         ),
         migrations.RunPython(
-            code=centre_registry.migrations.0030_oaipmh_endpoint_manytomany_oaipmh_set.oaipmh_endpoint_manytomany_oaipmh_set,
-            reverse_code=centre_registry.migrations.0030_oaipmh_endpoint_manytomany_oaipmh_set.revert_oaipmh_endpoint_manytomany_oaipmh_set,
+            code=migrations.RunPython.noop,
+            reverse_code=migrations.RunPython.noop,
         ),
         migrations.AlterField(
             model_name='oaipmhendpointset',
@@ -297,7 +288,7 @@ class Migration(migrations.Migration):
             field=models.ForeignKey(null=True, on_delete=django.db.models.deletion.PROTECT, to='centre_registry.organisation'),
         ),
         migrations.RunPython(
-            code=centre_registry.migrations.0034_populate_organisations.forwards,
+            code=migrations.RunPython.noop,
         ),
         migrations.AlterField(
             model_name='centre',
@@ -719,7 +710,7 @@ class Migration(migrations.Migration):
             bases=(simple_history.models.HistoricalChanges, models.Model),
         ),
         migrations.RunPython(
-            code=centre_registry.migrations.0046_populate_certification_status.populate_certification_status,
+            code=migrations.RunPython.noop,
         ),
         migrations.AlterModelOptions(
             name='assessmentdates',
@@ -756,8 +747,8 @@ class Migration(migrations.Migration):
             field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='consortiums_centre', to='centre_registry.consortium'),
         ),
         migrations.RunPython(
-            code=centre_registry.migrations.0050_populate_country.forwards,
-            reverse_code=django.db.migrations.operations.special.RunPython.noop,
+            code=migrations.RunPython.noop,
+            reverse_code=migrations.RunPython.noop,
         ),
         migrations.RenameField(
             model_name='centre',
