@@ -1,6 +1,9 @@
 # Changelog
 
-## [3.0.3] - TBD
+## [3.0.4] - 1.12.2026
+Migration squash due to removal of fields preventing restart from backup
+
+## [3.0.3] - 1.12.2026
 - update_certification_status admin command updating certification status based on AssessmentDate and email 
   notification to maintainers about centre's certification expiring
 - well controlled vocabulary for Centre's Type Status
