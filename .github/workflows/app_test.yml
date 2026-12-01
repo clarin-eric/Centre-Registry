@@ -23,7 +23,7 @@ on:
   workflow_dispatch:
 
 env:
-  PYTHON_VERSION: "3.12"
+  PYTHON_VERSION: "3.14"
   SAUCE_CONNECT_VERSION: '5.4.1'
   GECKODRIVER_VERSION: 'v0.36.0'
   DJANGO_SETTINGS_MODULE: centre_registry_project.settings
@@ -36,7 +36,7 @@ env:
 jobs:
   test_migrations:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Test migrations
 
     steps:
@@ -71,7 +71,7 @@ jobs:
           echo "### ✅ Migration tests passed" >> $GITHUB_STEP_SUMMARY
 
   test_api:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Test API
     needs: test_migrations
 
@@ -101,7 +101,7 @@ jobs:
           echo "### ✅ API tests passed" >> $GITHUB_STEP_SUMMARY
 
   test_ui:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: "UI Test - ${{ matrix.browserName }} on ${{ matrix.platformName }} v${{ matrix.browserVersion }}"
     needs: test_api
 

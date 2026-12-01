@@ -12,7 +12,7 @@ from django.db.models import Model
 from django.db.models import TextField
 from django.db.models import URLField
 from django.db.models import DateField
-from django.db.models import CASCADE, PROTECT, SET_NULL, SET_DEFAULT, SET, DO_NOTHING
+from django.db.models import CASCADE, PROTECT, SET_NULL, SET_DEFAULT, DO_NOTHING
 from simple_history.models import HistoricalRecords
 
 
@@ -113,7 +113,6 @@ class Consortium(Model):
         max_length=25)
     history = HistoricalRecords()
 
-
     def __unicode__(self):
         return '{name:s} ({country_code})'.format(
             name=self.name, country_code=self.country_code)
@@ -134,7 +133,6 @@ class CentreType(Model):
     type = CharField(
         verbose_name='Certified centre type', max_length=1, unique=True)
     history = HistoricalRecords()
-
 
     def __unicode__(self):
         return '{type:s}'.format(type=self.type)
@@ -157,7 +155,6 @@ class AssessmentDates(Model):
     type = ManyToManyField(to=CentreType, verbose_name='Type')
     history = HistoricalRecords()
 
-
     def __unicode__(self):
         types = u", ".join([x.type for x in self.type.all()])
         return u'[{0}] valid till [{1}] for {2}'.format(
@@ -176,7 +173,7 @@ class AssessmentDates(Model):
 
     class Meta:
         ordering = ('issuedate', 'duedate')
-        verbose_name = 'issue/due dates for a centre administrative_contacttype'
+        verbose_name = 'issue/due date for a centre type'
         verbose_name_plural = 'issue/due dates for a centre type'
 
 
@@ -209,6 +206,11 @@ class CertificationStatus(Model):
     def __str__(self):
         return self.__unicode__()
 
+    class Meta:
+        ordering = ('status', )
+        verbose_name = 'Certification Status'
+        verbose_name_plural = 'Certification Statuses'
+
 
 class TypeCertificationStatus(Model):
     certification_status = ForeignKey(CertificationStatus, on_delete=SET_NULL, null=True)
@@ -221,14 +223,19 @@ class TypeCertificationStatus(Model):
         verbose_name='Centre type certificate URL',
         max_length=2000,
         blank=True)
+    # TODO prune requires_manual_review field as it is moved to Centre
     requires_manual_review = BooleanField(verbose_name="Is certification out of date", default=False)
     history = HistoricalRecords()
 
     def __unicode__(self):
-        return self.assessmentdate.__str__()
+        return " ".join([_certified_centre.shorthand for _certified_centre in self.certified_centre.all()]) + " " + self.assessmentdate.__str__()
 
     def __str__(self):
         return self.__unicode__()
+
+    class Meta:
+        verbose_name = 'type certification status'
+        verbose_name_plural = 'type certification statuses'
 
 
 class Centre(Model):
@@ -243,7 +250,7 @@ class Centre(Model):
     postal_code = CharField(verbose_name='Postal code', max_length=20)
     city = CharField(verbose_name='City', max_length=100)
     country = CountryField(verbose_name='Country', blank_label="(select country)", blank=True)
-    consortium = ForeignKey(Consortium, blank=True, null=True, on_delete=SET_NULL)
+    consortium = ForeignKey(Consortium, blank=True, null=True, on_delete=SET_NULL, related_name='consortiums_centre')
     latitude = CharField(
         verbose_name='Latitude (from e.g. Google Maps)',
         validators=[validate_latitude],
@@ -255,10 +262,10 @@ class Centre(Model):
 
     type = ManyToManyField(to=CentreType, verbose_name='Type', related_name='centres_of_type_old')
 
-    type_certification_status_fk = ManyToManyField(TypeCertificationStatus,
-                                                   null=True,
-                                                   related_name='type_certification')
-    type_status_comment = CharField(
+    type_certification_status_fks = ManyToManyField(TypeCertificationStatus,
+                                                    blank=True,
+                                                    related_name='certified_centre')
+    type_status = CharField(
         verbose_name="Comments about centre's type",
         max_length=100,
         blank=True)

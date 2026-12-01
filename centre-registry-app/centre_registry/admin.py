@@ -1,4 +1,4 @@
-from centre_registry.models import AssessmentDates, TypeCertificationStatus
+from centre_registry.models import AssessmentDates
 from centre_registry.models import Centre
 from centre_registry.models import CentreType
 from centre_registry.models import CertificationStatus
@@ -10,11 +10,13 @@ from centre_registry.models import OAIPMHEndpointSet
 from centre_registry.models import Organisation
 from centre_registry.models import SAMLIdentityFederation
 from centre_registry.models import SAMLServiceProvider
+from centre_registry.models import TypeCertificationStatus
 from centre_registry.models import URLReference
 from django.contrib import admin
 from django import forms
 
 
+# FILTERS
 class OrphanContactFilter(admin.SimpleListFilter):
     title = 'contact type'
     parameter_name = 'contact_assignment'
@@ -51,6 +53,36 @@ class OrphanContactFilter(admin.SimpleListFilter):
             technical_contacts = Contact.objects.filter(technical_contact__in=contacts).distinct()
             return technical_contacts
 
+class TypeCertificationStatusAdmin(admin.ModelAdmin):
+    # 1. Add these custom method names to your list_display
+    list_display = ('__str__', 'get_issuedate', 'get_duedate')
+
+    # Optimization: One query to rule them all (prevents N+1 issues)
+    list_select_related = ('assessmentdate',)
+
+    # Set the default "Or" sort when the page first loads
+    ordering = ('id',)
+
+    # 2. Define the "Init Date" column and link it to the DB field for sorting
+    @admin.display(ordering='assessmentdate__issuedate', description='Assessment Issue')
+    def get_issuedate(self, obj):
+        return obj.assessmentdate.issuedate if obj.assessmentdate else "-"
+
+    # 3. Define the "End Date" column and link it to the DB field for sorting
+    @admin.display(ordering='assessmentdate__duedate', description='Assessment Due')
+    def get_duedate(self, obj):
+        return obj.assessmentdate.duedate if obj.assessmentdate else "-"
+
+
+# ADMIN MODELS
+class AssessmentDatesAdmin(admin.ModelAdmin):
+    verbose_name = "Assessment dates"
+    verbose_name_plural = "Assessment dates"
+
+
+class CentreAdmin(admin.ModelAdmin):
+    exclude = ("assessmentdates", )
+
 
 class ContactAdmin(admin.ModelAdmin):
     list_filter = (OrphanContactFilter, )
@@ -68,31 +100,10 @@ class OAIPMHEndpointAdmin(admin.ModelAdmin):
     exclude = ["oai_pmh_sets"]
 
 
-class AssessmentDateInline(admin.StackedInline):
-    extra = 0
-    verbose_name = "Centre assessment date"
-    verbose_name_plural = "Centre assessment dates"
-    model = Centre.assessmentdates.through
-
-
-class CentreAdmin(admin.ModelAdmin):
-    inlines = [AssessmentDateInline]
-    exclude = ["assessmentdates"]
-
-
-class AssessmentDateAdmin(admin.ModelAdmin):
-    def get_model_perms(self, request):
-        """
-        Hide model from index
-        """
-        return {}
-
-
 admin.site.site_header = "Centre Registry administration"
 admin.site.app_name = "Centre Registry"
 
-
-admin.site.register(AssessmentDates, AssessmentDateAdmin)
+admin.site.register(AssessmentDates)
 admin.site.register(Contact, ContactAdmin)
 admin.site.register(Centre, CentreAdmin)
 admin.site.register(CentreType)
@@ -104,5 +115,5 @@ admin.site.register(OAIPMHEndpointSet)
 admin.site.register(Organisation)
 admin.site.register(SAMLIdentityFederation)
 admin.site.register(SAMLServiceProvider)
-admin.site.register(TypeCertificationStatus)
+admin.site.register(TypeCertificationStatus, TypeCertificationStatusAdmin)
 admin.site.register(URLReference)

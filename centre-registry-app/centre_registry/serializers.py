@@ -5,11 +5,13 @@ from django_countries.serializer_fields import CountryField
 from centre_registry.models import AssessmentDates
 from centre_registry.models import Centre
 from centre_registry.models import CentreType
+from centre_registry.models import CertificationStatus
 from centre_registry.models import Contact
 from centre_registry.models import Consortium
 # from centre_registry.models import FCSEndpoint
 # from contre_registry.models import OAIPMHEndpoint
 from centre_registry.models import Organisation
+from centre_registry.models import TypeCertificationStatus
 # from centre_registry.models import URLReference
 
 
@@ -37,12 +39,27 @@ class OrganisationSerializer(serializers.ModelSerializer):
         model = Organisation
         fields = '__all__'
 
+
 class AssessmentDatesSerializer(serializers.ModelSerializer):
     type = CentreTypeSerializer(many=True)
 
     class Meta:
         model = AssessmentDates
         exclude = ['id']
+
+
+class CertificationStatusSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CertificationStatus
+        fields = '__all__'
+
+
+class TypeCertificationStatusSerializer(serializers.ModelSerializer):
+    certification_status = CertificationStatusSerializer()
+    assessmentdate = AssessmentDatesSerializer()
+    class Meta:
+        model = TypeCertificationStatus
+        fields = '__all__'
 
 
 class CentreSerializer(serializers.ModelSerializer):
@@ -54,6 +71,7 @@ class CentreSerializer(serializers.ModelSerializer):
     consortium = ConsortiumSerializer()
     organisation_fk = OrganisationSerializer()
     assessmentdates = AssessmentDatesSerializer(many=True)
+    type_certification_status_fks = TypeCertificationStatusSerializer(many=True)
     class Meta:
         model = Centre
         fields = '__all__'
