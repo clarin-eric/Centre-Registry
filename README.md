@@ -1,7 +1,7 @@
 [![GH Actions Status](https://github.com/clarin-eric/Centre-Registry/actions/workflows/app_test.yml/badge.svg)](https://github.com/clarin-eric/Centre-Registry/actions/workflows/app_test.yml)
 [![Sauce Test Status](https://saucelabs.com/buildstatus/centre-registry)](https://app.saucelabs.com/u/centre-registry)
 # The Centre Registry
-The Centre Registry is a Django web application and service that serves as administrative registry for CLARIN, documented on [the CLARIN Trac](https://trac.clarin.eu/wiki/Centre%20Registry).
+The Centre Registry is a Django web application and service that serves as administrative registry for CLARIN.
 
 ## JSON API
 `api/KML/`
