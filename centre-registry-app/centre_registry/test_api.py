@@ -11,7 +11,6 @@ from importlib import resources
 import json
 from jsonschema import validate
 from jsonschema.exceptions import ValidationError
-from lxml.etree import DocumentInvalid
 from lxml.etree import fromstring
 from lxml.etree import parse
 from lxml.etree import XMLSchema
@@ -55,9 +54,9 @@ class APITestCase(TestCase):
             try:
                 response.content.decode('utf-8')
                 xml_doc = fromstring(response.content)
-                schema.is_valid(xml_doc)
+                schema.validate(xml_doc)
 
-            except (XMLSyntaxError, DocumentInvalid):
+            except (XMLSyntaxError, xmlschema.XMLSchemaValidationError):
                 print_exc()
                 self.fail()
 
@@ -72,8 +71,8 @@ class APITestCase(TestCase):
 
         try:
             xml_doc = fromstring(response.content)
-            schema.is_valid(xml_doc)
-        except (XMLSyntaxError, DocumentInvalid):
+            schema.validate(xml_doc)
+        except (XMLSyntaxError, xmlschema.XMLSchemaValidationError):
             print_exc()
             self.fail()
 
@@ -93,8 +92,8 @@ class APITestCase(TestCase):
 
         try:
             xml_doc = fromstring(response.content)
-            schema.is_valid(xml_doc)
-        except (XMLSyntaxError, DocumentInvalid):
+            schema.validate(xml_doc)
+        except (XMLSyntaxError, xmlschema.XMLSchemaValidationError):
             print_exc()
             self.fail()
 
