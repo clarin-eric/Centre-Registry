@@ -27,6 +27,8 @@ class Command(BaseCommand):
             type_certification_statuses = centre.type_certification_status_fks.all()
             for type_certification_status in type_certification_statuses:
                 assessment_date = type_certification_status.assessmentdate
+                if assessment_date is None:
+                    continue
                 due_date = assessment_date.duedate
                 if due_date < today_date and type_certification_status.certification_status == certified_status_id:
                     logging.critical(expired_status_id)
